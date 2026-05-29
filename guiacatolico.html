@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="it" translate="no">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>365 giorni con Maria</title>
+  <meta name="description" content="Scopri il potere dei funnel interattivi per catturare lead e vendere online."/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" href="https://cdn.xquiz.co/images/cf3eb68b-2e5b-48bb-9a8a-b843fdd45430"/>
+  <link rel="dns-prefetch" href="https://cdn.xquiz.co"/>
+  <link rel="preconnect" href="https://fonts.bunny.net" crossorigin="anonymous"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #f9fafb;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color: #030712;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-wrapper {
+      box-sizing: border-box;
+      display: flex;
+      min-height: 100vh;
+      flex: 1 1 auto;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 28px 20px;
+      background-color: #ffffff;
+      color: #030712;
+    }
+
+    main {
+      display: flex;
+      width: 100%;
+      min-width: 320px;
+      max-width: 512px;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 32px;
+      padding-top: 12px;
+    }
+
+    /* Title blocks */
+    .tiptap-rendering {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-out both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .prose {
+      flex: 1 1 auto;
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-center { text-align: center; }
+
+    /* Image blocks */
+    .img-wrapper {
+      display: flex;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .img-wrapper img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Button */
+    .block-button-wrapper {
+      display: flex;
+      max-width: 512px;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .block-button {
+      flex: 1 1 auto;
+      padding: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.2s;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background-color: rgb(32, 166, 23);
+      color: rgb(255, 255, 255);
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .block-button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(32, 166, 23, 0.4);
+    }
+
+    .block-button p { margin: 0; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(32, 166, 23, 0.5); }
+      50% { box-shadow: 0 0 0 12px rgba(32, 166, 23, 0); }
+    }
+
+    /* Price text */
+    .price-block {
+      display: flex;
+      flex: 1 1 auto;
+    }
+
+    .price-block .xq-container {
+      width: 100%;
+    }
+
+    .price-block .prose {
+      white-space: pre-line;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    /* Carousel */
+    .carousel-wrapper {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .carousel-outer {
+      display: flex;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      justify-content: center;
+      gap: 24px;
+      border-radius: 12px;
+      position: relative;
+      align-items: center;
+      overflow: hidden;
+      background-color: transparent;
+    }
+
+    .carousel {
+      display: flex;
+      width: 100%;
+      cursor: pointer;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .carousel::-webkit-scrollbar { display: none; }
+
+    .carousel img {
+      pointer-events: none;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 420px;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+      display: block;
+      object-fit: contain;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      right: 8px;
+      z-index: 10;
+      display: flex;
+      height: 40px;
+      width: 40px;
+      cursor: pointer;
+      user-select: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background-color: rgba(0,0,0,0.4);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      backdrop-filter: blur(4px);
+      color: white;
+      animation: arrowRight 2s ease-in-out infinite;
+    }
+
+    .carousel-btn:hover { opacity: 0.9; }
+
+    @keyframes arrowRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgb(229, 231, 235);
+    }
+
+    .dot.active { opacity: 1; }
+    .dot.inactive { opacity: 0.3; }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <main>
+
+    <!-- Title: Il tuo Devozionale con Maria è pronto! -->
+    <div class="tiptap-rendering fade-in">
+      <div class="prose text-lg" style="font-weight: 700;">
+        <span style="color: rgb(2, 132, 199);"><strong>Il tuo Devozionale con Maria è pronto!</strong></span><span style="color: rgb(126, 34, 206);"><strong> </strong></span><span style="color: rgb(0, 0, 0);"><strong>Guarda qui sotto 🙏</strong></span>
+      </div>
+    </div>
+
+    <!-- Image 1 -->
+    <div class="img-wrapper">
+      <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" src="quarta.png" style="width: 512px; height: 100%;"/>
+    </div>
+
+    <!-- Title: Cosa è incluso -->
+    <div class="tiptap-rendering fade-in">
+      <div class="prose text-lg" style="font-weight: 700;">Cosa è incluso nel tuo pacchetto devozionale?</div>
+    </div>
+
+    <!-- Image 2 -->
+    <div class="img-wrapper">
+      <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" src="segunda.png" style="width: 512px; height: 100%;"/>
+    </div>
+
+    <!-- Image 3 -->
+    <div class="img-wrapper">
+      <img alt="" fetchpriority="high" width="1000" height="750" decoding="async" src="terceira2.png" style="width: 512px; height: 100%;"/>
+    </div>
+
+    <!-- Button 1 -->
+    <div style="display:flex; flex:1 1 auto; justify-content:center;">
+      <div class="block-button-wrapper">
+        <button type="button" class="block-button" onclick="window.open('https://checkout.payt.com.br/73b379bfcd1b74b5610d1083bce8fd79?payment=pix','_blank')">
+          <p>VOGLIO MARIA CON ME!</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Price 1 -->
+    <div class="price-block">
+      <div class="xq-container">
+        <div class="prose text-center" style="font-size:1rem;">
+          <p><span style="color: rgb(255, 0, 0);">Da <s>€37</s> </span><span style="color: rgb(16, 72, 5);">per soli €9,99 o 2x di €4,99</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image 4 -->
+    <div class="img-wrapper">
+      <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" src="primeira.png" style="width: 512px; height: 100%;"/>
+    </div>
+
+    <!-- Image 5 -->
+    <div class="img-wrapper">
+      <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" src="terceira.png" style="width: 512px; height: 100%;"/>
+    </div>
+
+    <!-- Button 2 -->
+    <div style="display:flex; flex:1 1 auto; justify-content:center;">
+      <div class="block-button-wrapper">
+        <button type="button" class="block-button" onclick="window.open('https://checkout.payt.com.br/73b379bfcd1b74b5610d1083bce8fd79?payment=pix','_blank')">
+          <p>VOGLIO MARIA CON ME!</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Price 2 -->
+    <div class="price-block fade-in">
+      <div class="xq-container">
+        <div class="prose text-center" style="font-size:1rem;">
+          <p><span style="color: rgb(255, 0, 0);">Da <s>€37</s> </span><span style="color: rgb(16, 72, 5);">per soli €9,99 o 2x di €4,99</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image 6 (small - 240px) -->
+    <div class="img-wrapper">
+      <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" src="https://cdn.xquiz.co/images/aa7da68b-e8eb-4d54-b436-f1346e0d9766" style="width: 240px; height: 100%;"/>
+    </div>
+
+    <!-- Title: Il nostro Devozionale è affidabile? -->
+    <div class="tiptap-rendering fade-in">
+      <div class="prose text-lg" style="font-weight: 700;">Il nostro Devozionale è affidabile?</div>
+      <div class="prose text-sm">SÌ! Di seguito alcune recensioni delle persone che l'hanno già acquistato! 👇</div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="carousel-wrapper">
+      <div class="carousel-outer">
+        <div class="carousel" id="carousel">
+          <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" class="carousel-slide" src="/feedbacks/fee1.png"/>
+          <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" class="carousel-slide" src="/feedbacks/fee2.png"/>
+          <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" class="carousel-slide" src="/feedbacks/feed3.png"/>
+          <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" class="carousel-slide" src="/feedbacks/fee4.png"/>
+          <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" class="carousel-slide" src="/feedbacks/fee5.png"/>
+          <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" class="carousel-slide" src="/feedbacks/feed6.png"/>
+        </div>
+        <button type="button" class="carousel-btn" id="nextBtn" onclick="nextSlide()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+          <span style="display:none;">Successivo</span>
+        </button>
+      </div>
+      <div class="carousel-dots" id="dots">
+        <div class="dot active"></div>
+        <div class="dot inactive"></div>
+        <div class="dot inactive"></div>
+        <div class="dot inactive"></div>
+        <div class="dot inactive"></div>
+        <div class="dot inactive"></div>
+      </div>
+    </div>
+
+    <!-- Button 3 -->
+    <div style="display:flex; flex:1 1 auto; justify-content:center;">
+      <div class="block-button-wrapper">
+        <button type="button" class="block-button" onclick="window.open('https://checkout.payt.com.br/73b379bfcd1b74b5610d1083bce8fd79?payment=pix','_blank')">
+          <p>VOGLIO MARIA CON ME!</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- Price 3 -->
+    <div class="price-block fade-in">
+      <div class="xq-container">
+        <div class="prose text-center" style="font-size:1rem;">
+          <p><span style="color: rgb(255, 0, 0);">Da <s>R$97</s> </span><span style="color: rgb(16, 72, 5);">per soli R$37,00 o 8x di R$5,38</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Title: C'è garanzia? -->
+    <div class="tiptap-rendering fade-in">
+      <div class="prose text-lg" style="font-weight: 700;">C'è garanzia?</div>
+      <div class="prose text-sm">SÌ! Siamo così fiduciosi che il nostro Devozionale ti aiuterà che garantiamo un rimborso totale entro 90 giorni dall'acquisto.</div>
+    </div>
+
+    <!-- Image 7 (small - 176px) -->
+    <div class="img-wrapper fade-in">
+      <img alt="" fetchpriority="high" width="1000" height="1000" decoding="async" src="garantia.png" style="width: 176px; height: 100%;"/>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 6;
+
+  function nextSlide() {
+    const carousel = document.getElementById('carousel');
+    currentSlide = (currentSlide + 1) % totalSlides;
+    const slideWidth = carousel.offsetWidth;
+    carousel.scrollTo({ left: slideWidth * currentSlide, behavior: 'smooth' });
+    updateDots();
+  }
+
+  function updateDots() {
+    const dots = document.querySelectorAll('.dot');
+    dots.forEach((dot, i) => {
+      dot.className = 'dot ' + (i === currentSlide ? 'active' : 'inactive');
+    });
+  }
+
+  // Update dots on scroll
+  document.getElementById('carousel').addEventListener('scroll', function() {
+    const slideWidth = this.offsetWidth;
+    currentSlide = Math.round(this.scrollLeft / slideWidth);
+    updateDots();
+  });
+
+  // UTM source logic
+  (function () {
+    const POLL_MS = 500;
+
+    function getStorageKey() {
+      const url = new URL(window.location.href);
+      const current = url.searchParams.get("utm_source");
+      if (current === "FB") return "lead";
+      if (current === "google") return "lead-google";
+      return null;
+    }
+
+    function getLeadId(storageKey) {
+      if (!storageKey) return null;
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) return null;
+      try {
+        const obj = JSON.parse(raw);
+        return obj && obj._id ? String(obj._id) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function applyUtmIfNeeded() {
+      const url = new URL(window.location.href);
+      const current = url.searchParams.get("utm_source");
+      const storageKey = getStorageKey();
+      const id = getLeadId(storageKey);
+      if (!id) return false;
+
+      let desired = null;
+      if (current === "FB") {
+        desired = "FBjLj" + id;
+      } else if (current === "google") {
+        desired = "googlejLj" + id;
+      }
+
+      if (!desired) return false;
+
+      url.searchParams.set("utm_source", desired);
+      window.location.replace(url.toString());
+      return true;
+    }
+
+    if (applyUtmIfNeeded()) return;
+
+    const interval = setInterval(() => {
+      if (applyUtmIfNeeded()) clearInterval(interval);
+    }, POLL_MS);
+  })();
+</script>
+</body>
+</html>
